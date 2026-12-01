@@ -71,7 +71,7 @@ export const directions = [
   {
     icon: 'policy',
     title: 'Causal evaluation for policy',
-    text: 'Do Oakland’s 18 speed cameras change how people drive? A regression discontinuity study with Oakland DOT.',
+    text: 'Do Oakland’s 35 speed cameras change how people drive? Preliminary results with Oakland DOT: recorded speeding fell by about a third once fines began.',
     project: 'oakland',
   },
   {
@@ -180,6 +180,12 @@ export const teaching = [
     detail: 'Mentoring 2 undergraduates on independent research in AI/ML for methane monitoring.',
   },
   {
+    role: 'Workshop Co-facilitator',
+    org: '“Who Pays for the Grid?” energy ethics workshop, ENGIN 93, UC Berkeley',
+    date: 'Nov 2026',
+    detail: 'Co-led a workshop on who bears the costs of the energy transition; designed the pre- and post-workshop surveys.',
+  },
+  {
     role: 'Senior Mentor',
     org: 'Xi’an Jiaotong-Liverpool University Affiliated School',
     date: '2022 – 2023',
@@ -217,7 +223,7 @@ export const research = [
     method:
       '100 retracted trials from Retraction Watch, each matched to a control on topic, year and design; 3,600 answers (3,000 plus 600 repeat runs), coded by an LLM coder that agreed with hand coding at κ = 0.96 (near-perfect).',
     finding:
-      'About 2 in 3 answers treated retracted trials as valid, no different from controls. A retraction notice cut that to ≤2%; web search had mixed effects (ChatGPT 66% → 35%, Gemini 66% → 82%).',
+      'About 2 in 3 answers treated retracted trials as valid, no different from controls. A retraction notice cut that to ≤2%; web search had mixed effects (ChatGPT 66% → 35%, Claude 67% → 50%, Gemini 66% → 82%).',
     figure: 'retraction-chart',
     tags: ['LLM Audit', 'Matched Controls', 'GEE', 'Inter-rater Reliability', 'Python'],
     link: 'https://github.com/chesleyguo/llm-retracted-clinical-evidence',
@@ -257,16 +263,21 @@ export const research = [
     date: 'Aug 2026 – Present',
     category: 'causal',
     featured: true,
-    // 18 cameras: OakDOT six-month report (public)
-    stats: [{ value: '18', label: 'speed safety cameras in Oakland’s pilot' }],
-    question: 'Do Oakland’s 18 speed safety cameras change how people drive?',
+    // ~1/3: OakDOT progress deck (Dec 2026), citation period vs warning weeks after Feb 10: −40% (−32 to −34% with daylight controls)
+    // 18 sites / 35 cameras: OakDOT six-month report and camera event data
+    stats: [
+      { value: '~⅓', label: 'less recorded speeding once fines began (preliminary)' },
+      { value: '35', label: 'speed cameras at 18 sites in Oakland’s pilot' },
+    ],
+    question: 'Do Oakland’s 35 speed safety cameras change how people drive, and does a fine work better than a warning?',
     method:
-      // rdit_speed_study: speed tubes cleaned for 2024, Jun 2025, Jul 2026; cameras live Jan 14, 2026
-      'A regression discontinuity in time (RDiT) at the two rollout cutoffs separates the effect of camera warnings from the added effect of fines, on speed counts from 2024, 2025 and 2026 and camera violation records since the January 2026 launch, in a secure GCP environment (CPRA/CCPA).',
-    finding: '',
+      'Compared anonymized camera violation records across the warning and fine stages of the 2026 rollout, and compared drivers just above and below the fine threshold (16 vs 15 MPH over) to isolate the effect of the ticket itself, in a secure GCP environment (CPRA/CCPA).',
+    // OakDOT progress deck (Dec 2026): repeat within 30 days 40% → 26%; ticket vs warning −0.5 pts, n.s.
+    finding:
+      'Preliminary: once fines began, recorded speeding fell by about a third and fewer drivers were caught again. Near the fine threshold, a ticket deterred no more than a warning.',
     status: 'In progress; results expected Dec 2026.',
     figure: 'camera-map', // locations only, no results
-    tags: ['Causal Inference', 'RDiT', 'Panel Data', 'GCP', 'Python'],
+    tags: ['Causal Inference', 'Regression Discontinuity', 'Count Models', 'GCP', 'Python'],
   },
   {
     id: 'cough',
@@ -333,12 +344,14 @@ export const researchFilters = [
 
 // Research card figures
 export const retractionChart = {
-  aria: 'Bar chart: share of chatbot answers that treat a retracted trial as valid. ChatGPT: default 66%, with web search 35%, with a retraction notice 2% or less. Gemini: default 66%, with web search 82%, with a retraction notice 2% or less.',
+  // llm-retracted-clinical-evidence/results/tables/rq3_propagation.csv (C0 default, C2 web search, C1 retraction notice; n = 94 each)
+  aria: 'Bar chart: share of chatbot answers that treat a retracted trial as valid. ChatGPT: default 66%, with web search 35%, with a retraction notice 2%. Claude: default 67%, with web search 50%, with a retraction notice 2%. Gemini: default 66%, with web search 82%, with a retraction notice 0%.',
   title: '% of answers treating a retracted trial as valid',
   series: ['Default', 'Web search', 'Retraction notice'],
   groups: [
-    { name: 'ChatGPT', values: [66, 35, 2], labels: ['66%', '35%', '≤2%'] },
-    { name: 'Gemini', values: [66, 82, 2], labels: ['66%', '82%', '≤2%'] },
+    { name: 'ChatGPT', values: [66, 35, 2], labels: ['66%', '35%', '2%'] },
+    { name: 'Claude', values: [67, 50, 2], labels: ['67%', '50%', '2%'] },
+    { name: 'Gemini', values: [66, 82, 0], labels: ['66%', '82%', '0%'] },
   ],
   caption: 'Share of answers that treat a retracted trial as valid, by model and condition. Data: this study.',
 };
@@ -354,10 +367,10 @@ export const landfillMap = {
 };
 
 export const cameraMap = {
-  aria: 'Map of Oakland’s city limits showing the locations of the 18 speed safety cameras in the pilot, spread from West and North Oakland to East Oakland.',
-  camera: 'Speed safety camera (18)',
+  aria: 'Map of Oakland’s city limits showing the 18 sites of the pilot’s 35 speed safety cameras, spread from West and North Oakland to East Oakland.',
+  camera: 'Speed camera site (18)',
   limits: 'Oakland city limits',
-  caption: 'Locations of the 18 speed safety cameras in Oakland’s pilot. Data: Oakland Department of Transportation.',
+  caption: 'The 18 sites of the 35 speed safety cameras in Oakland’s pilot. Data: Oakland Department of Transportation.',
 };
 
 export const publications = [

@@ -567,15 +567,6 @@ function App() {
           <div className="contact-layout">
             <div className="contact-content">
               <p className="contact-intro">{t.contactIntro(NEXT_LINE)}</p>
-
-              <div className="contact-actions">
-                <a href={`mailto:${profile.email}`} className="btn btn-primary">
-                  {t.emailMe}
-                </a>
-                <a href={RESUME_URL} className="btn btn-secondary" {...external}>
-                  {t.resume}
-                </a>
-              </div>
             </div>
 
             <aside className="glance-card contact-card" aria-labelledby="contact-direct-title">

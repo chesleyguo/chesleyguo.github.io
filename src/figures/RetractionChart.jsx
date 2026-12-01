@@ -9,14 +9,13 @@
 const BLUES = ['#003262', '#3B7EA1', '#9BBCDB'];
 const OUTLINES = [null, null, '#003262'];
 
-const W = 300;
+const BAR_W = 30;
+const GAP = 5; // surface gap between adjacent bars (room for the value labels)
+const GROUP_W = BAR_W * 3 + GAP * 2;
+const GROUP_SPACE = 124; // horizontal room per model group
 const H = 180;
 const BASE_Y = 148; // baseline
 const MAX_H = 118; // bar height at 100%
-const BAR_W = 30;
-const GAP = 3; // surface gap between adjacent bars
-const GROUP_W = BAR_W * 3 + GAP * 2;
-const GROUP_X = [W * 0.27 - GROUP_W / 2, W * 0.73 - GROUP_W / 2];
 const R = 4; // rounded data end
 
 function Bar({ x, h, fill, stroke }) {
@@ -28,6 +27,9 @@ function Bar({ x, h, fill, stroke }) {
 }
 
 export default function RetractionChart({ data, axisLabel, colors = BLUES, outlines = OUTLINES }) {
+  const n = data.groups.length;
+  const W = Math.max(300, GROUP_SPACE * n);
+  const GROUP_X = data.groups.map((_, i) => (W * (i + 0.5)) / n - GROUP_W / 2);
   return (
     <div className="chart">
       <p className="chart-title">{axisLabel}</p>

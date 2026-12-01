@@ -1,5 +1,5 @@
 /**
- * Locations of the 18 speed safety cameras in Oakland's pilot, on a faint outline of the city
+ * The 18 sites of the 35 speed safety cameras in Oakland's pilot, on a faint outline of the city
  * limits. Same look as the landfill map: light ground, thin grey line, solid navy dots.
  * Locations only (no speeds, counts or results). Data are precomputed by
  * scripts/build_oakland_map.mjs from public OakDOT and Census files.
